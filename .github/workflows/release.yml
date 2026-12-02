@@ -1,0 +1,19 @@
+name: Build and publish HTML2MP4 release
+on:
+  push:
+    tags:
+      - "v*"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package source
+        run: zip -r HTML2MP4-source.zip . -x ".git/*"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: HTML2MP4-source.zip
+          generate_release_notes: true
